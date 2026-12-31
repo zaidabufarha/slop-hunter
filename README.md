@@ -1,7 +1,14 @@
 # Slop Hunter
 
-Paste a text and see its clichés, plus a rough idea of how much of it sounds like AI. It is a
-static site with no backend: the text never leaves the browser.
+**[Try it here](https://slop--hunter.vercel.app/)**
+
+A detector for the most common AI phrases, built on the
+[Slop Sans](https://github.com/context-dot-dev/slopsans) font. It runs entirely in your browser, with
+no server, so your text stays private.
+
+It also gives a rough percentage of how much of your text sounds like AI. It isn't as advanced as a
+paid checker, and it can't tell you who wrote something. It's here to help you spot and cut the most
+common hallmarks of AI-generated text.
 
 ## Run it
 
