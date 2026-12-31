@@ -30,6 +30,11 @@ Vite, so the default settings work.
 
 The tests compare the results with `declich.py`, the Python original, on 44 texts.
 
+## Link preview
+
+`public/preview.png` is a 1200 × 630 screenshot of `scripts/preview.html`. Its address in the page
+comes from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets for every build.
+
 ## Rebuilding the data
 
 Only needed if Slop Sans changes. Both scripts need Python with declich's requirements installed.

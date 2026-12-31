@@ -1,4 +1,4 @@
-import { type ClipboardEvent, type ReactElement, useState } from "react";
+import type { ClipboardEvent, ReactElement } from "react";
 
 import sampleText from "../assets/sample.txt?raw";
 import { Button } from "./button";
@@ -8,11 +8,12 @@ import { Disclaimer } from "./disclaimer";
 const MAX_CHARACTERS = 500_000;
 
 interface PasteScreenProps {
+  readonly draft: string;
+  readonly onDraftChange: (draft: string) => void;
   readonly onSubmit: (text: string) => void;
 }
 
-export function PasteScreen({ onSubmit }: PasteScreenProps): ReactElement {
-  const [draft, setDraft] = useState("");
+export function PasteScreen({ draft, onDraftChange, onSubmit }: PasteScreenProps): ReactElement {
   const isBlank = draft.trim() === "";
   const isTooLong = draft.length > MAX_CHARACTERS;
 
@@ -41,7 +42,7 @@ export function PasteScreen({ onSubmit }: PasteScreenProps): ReactElement {
             id="draft"
             value={draft}
             onChange={(event) => {
-              setDraft(event.target.value);
+              onDraftChange(event.target.value);
             }}
             onPaste={handlePaste}
             aria-describedby={isTooLong ? "draft-error" : undefined}

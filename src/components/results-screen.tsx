@@ -2,6 +2,7 @@ import { type ReactElement, use, useMemo, useState } from "react";
 
 import { analyse, type Engine, type PhraseGroup } from "../engine/analyse";
 import { clicheId } from "../lib/cliche-id";
+import { Button } from "./button";
 import { Disclaimer } from "./disclaimer";
 import { Headline } from "./headline";
 import { HighlightedText } from "./highlighted-text";
@@ -10,6 +11,7 @@ import { PhraseList, type Selection } from "./phrase-list";
 interface ResultsScreenProps {
   readonly enginePromise: Promise<Engine>;
   readonly text: string;
+  readonly onEdit: () => void;
 }
 
 function describeCount(count: number): string {
@@ -18,7 +20,7 @@ function describeCount(count: number): string {
   return `${String(count)} clichés. Tap one to jump to it, tap again for the next.`;
 }
 
-export function ResultsScreen({ enginePromise, text }: ResultsScreenProps): ReactElement {
+export function ResultsScreen({ enginePromise, text, onEdit }: ResultsScreenProps): ReactElement {
   const engine = use(enginePromise);
   const { cliches, paragraphs, phrases, verdict } = useMemo(
     () => analyse(engine, text),
@@ -55,10 +57,15 @@ export function ResultsScreen({ enginePromise, text }: ResultsScreenProps): Reac
       </section>
       <section aria-label="Your text" className="border-b-4 border-ink bg-white">
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
-          <p className="mb-6">
-            <span className="rounded-sm bg-cliche px-1 font-semibold">Red</span> is a cliché.{" "}
-            <span className="rounded-sm bg-tint px-1 font-semibold">Yellow</span> sounds like AI.
-          </p>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p>
+              <span className="rounded-sm bg-cliche px-1 font-semibold">Red</span> is a cliché.{" "}
+              <span className="rounded-sm bg-tint px-1 font-semibold">Yellow</span> sounds like AI.
+            </p>
+            <Button className="border-3 border-ink bg-white text-ink" onClick={onEdit}>
+              Edit my text
+            </Button>
+          </div>
           <HighlightedText
             paragraphs={paragraphs}
             activeCliche={selected?.occurrences[selection?.turn ?? 0]}

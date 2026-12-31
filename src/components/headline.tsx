@@ -3,6 +3,7 @@ import { type ReactElement, type ReactNode, useEffect, useRef } from "react";
 import { MIN_WORDS } from "../engine/text";
 import type { Verdict } from "../engine/verdict";
 import { cn } from "../lib/cn";
+import { quipFor } from "../lib/quip";
 
 const ROUGH_HEADLINES = {
   all: "Sounds like AI",
@@ -57,6 +58,11 @@ export function Headline({ verdict }: { readonly verdict: Verdict }): ReactEleme
       >
         {describe(verdict)}
       </h1>
+      {verdict.kind === "percent" && (
+        <p className="mt-4 ml-1 w-fit -rotate-2 border-3 border-ink bg-tomato px-4 py-1 font-display text-2xl uppercase lg:text-3xl">
+          {quipFor(verdict.percent)}
+        </p>
+      )}
       {verdict.kind === "too-short" && (
         <p className="mt-2 text-lg lg:text-xl">
           We need at least {MIN_WORDS} words to take a guess. We still checked for clichés.

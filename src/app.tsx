@@ -5,6 +5,7 @@ import { ErrorBoundary } from "./components/error-boundary";
 import { PasteScreen } from "./components/paste-screen";
 import { ResultsScreen } from "./components/results-screen";
 import type { Engine } from "./engine/analyse";
+import { useResultsHistory } from "./lib/use-results-history";
 
 function Notice({ children }: { readonly children: string }): ReactElement {
   return (
@@ -15,10 +16,25 @@ function Notice({ children }: { readonly children: string }): ReactElement {
 }
 
 export function App({ enginePromise }: { readonly enginePromise: Promise<Engine> }): ReactElement {
-  const [text, setText] = useState<string>();
+  const [draft, setDraft] = useState("");
+  const [submitted, setSubmitted] = useState("");
+  const { isShowingResults, showResults, leaveResults } = useResultsHistory();
 
-  function goHome(): void {
-    setText(undefined);
+  function check(text: string): void {
+    setDraft(text);
+    setSubmitted(text);
+    showResults();
+  }
+
+  function edit(): void {
+    setDraft(submitted);
+    leaveResults();
+  }
+
+  function startAgain(): void {
+    if (!isShowingResults) return;
+    setDraft("");
+    leaveResults();
   }
 
   return (
@@ -27,23 +43,23 @@ export function App({ enginePromise }: { readonly enginePromise: Promise<Engine>
         <button
           type="button"
           aria-label="Slop Hunter, back to start"
-          onClick={goHome}
+          onClick={startAgain}
           className="min-h-11 cursor-pointer font-display text-2xl uppercase sm:text-3xl"
         >
           Slop Hunter
         </button>
-        {text !== undefined && <Button onClick={goHome}>Paste another</Button>}
+        {isShowingResults && <Button onClick={startAgain}>Paste another</Button>}
       </header>
-      {text === undefined ? (
-        <PasteScreen onSubmit={setText} />
-      ) : (
+      {isShowingResults ? (
         <ErrorBoundary
           fallback={<Notice>Something broke. Reload the page and paste again.</Notice>}
         >
           <Suspense fallback={<Notice>Reading it…</Notice>}>
-            <ResultsScreen enginePromise={enginePromise} text={text} />
+            <ResultsScreen enginePromise={enginePromise} text={submitted} onEdit={edit} />
           </Suspense>
         </ErrorBoundary>
+      ) : (
+        <PasteScreen draft={draft} onDraftChange={setDraft} onSubmit={check} />
       )}
       <footer className="px-4 py-6 text-[0.95rem] sm:px-8 lg:px-14 [&_a]:underline">
         Built with <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a> and

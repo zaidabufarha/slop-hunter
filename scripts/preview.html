@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Link preview</title>
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url("../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2");
+      }
+      @font-face {
+        font-family: Archivo;
+        font-weight: 100 900;
+        src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2");
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #ffdf00;
+        color: #111;
+        font-family: Anton;
+        text-transform: uppercase;
+      }
+      p {
+        position: absolute;
+        margin: 0;
+      }
+      .name {
+        top: 34px;
+        left: 56px;
+        font-size: 44px;
+      }
+      .title {
+        top: 92px;
+        left: 52px;
+        font-size: 194px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .box {
+        position: absolute;
+        top: 366px;
+        left: 56px;
+        width: 1088px;
+        height: 330px;
+        box-sizing: border-box;
+        transform: rotate(-1.5deg);
+        border: 7px solid;
+        background: #fff;
+        font: 500 38px/1.6 Archivo;
+        text-transform: none;
+      }
+      .box b {
+        display: block;
+        padding: 10px 32px;
+        border-bottom: 7px solid;
+        background: #ff4a26;
+      }
+      .box span {
+        display: block;
+        padding: 24px 32px;
+      }
+      mark {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #ff8a70;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="name">Slop Hunter</p>
+    <p class="title">Say it like you</p>
+    <div class="box">
+      <b>Find the bits that sound like AI</b>
+      <span
+        ><mark>In today's fast-paced world</mark>, this is a <mark>game changer</mark>.
+        <mark>Let that sink in</mark>.</span
+      >
+    </div>
+  </body>
+</html>
