@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "@fontsource/anton";
+@import "@fontsource-variable/archivo";
+
+@theme {
+  --font-display: Anton, Impact, sans-serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --color-ink: #111;
+  --color-sun: #ffdf00;
+  --color-tomato: #ff4a26;
+  --color-cliche: #ff8a70;
+  --color-tint: #fff4a3;
+  --color-marker: #1238ff;
+}
+
+@layer base {
+  html {
+    @apply bg-sun font-sans text-ink motion-safe:scroll-smooth;
+  }
+
+  :focus-visible {
+    @apply outline-4 outline-offset-2 outline-marker;
+  }
+}
