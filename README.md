@@ -2,13 +2,12 @@
 
 **[Try it here](https://slop--hunter.vercel.app/)**
 
-A detector for the most common AI phrases, built on the
-[Slop Sans](https://github.com/context-dot-dev/slopsans) font. It runs entirely in your browser, with
-no server, so your text stays private.
+A detector for the most common AI phrases, running on the browser without a server using
+[Slop Sans](https://github.com/context-dot-dev/slopsans).
 
-It also gives a rough percentage of how much of your text sounds like AI. It isn't as advanced as a
-paid checker, and it can't tell you who wrote something. It's here to help you spot and cut the most
-common hallmarks of AI-generated text.
+It also returns a rough percentage of how much of your text sounds like AI, although it's not as
+advanced as a more sophisticated paid checker. Intended to help you spot and cut the most common
+hallmarks of AI-generated text.
 
 ## Run it
 
