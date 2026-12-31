@@ -1,6 +1,6 @@
 # Slop Hunter
 
-The code behind Heard It Before. Paste a text and see its clichés, plus a rough idea of how much of it reads as AI-style. It is a
+Paste a text and see its clichés, plus a rough idea of how much of it sounds like AI. It is a
 static site with no backend: the text never leaves the browser.
 
 ## Run it

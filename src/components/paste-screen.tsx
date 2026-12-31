@@ -52,7 +52,7 @@ export function PasteScreen({ onSubmit }: PasteScreenProps): ReactElement {
         </div>
         <div className="flex flex-col justify-between gap-6">
           <Disclaimer>
-            It helps you find the bits that read as AI, so you can say them your way.
+            It helps you find the bits that sound like AI, so you can say them your way.
           </Disclaimer>
           {isTooLong && (
             <p id="draft-error" role="alert" className="font-bold">

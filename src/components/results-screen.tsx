@@ -41,8 +41,7 @@ export function ResultsScreen({ enginePromise, text }: ResultsScreenProps): Reac
       <div className="grid items-center gap-5 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12 lg:px-14">
         <Headline verdict={verdict} />
         <Disclaimer>
-          People write clichés too. Use it to find the bits that read as AI, then decide what to
-          change.
+          People write clichés too. Find the bits that sound like AI, then decide what to change.
         </Disclaimer>
       </div>
       <section
@@ -58,8 +57,7 @@ export function ResultsScreen({ enginePromise, text }: ResultsScreenProps): Reac
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
           <p className="mb-6">
             <span className="rounded-sm bg-cliche px-1 font-semibold">Red</span> is a cliché.{" "}
-            <span className="rounded-sm bg-tint px-1 font-semibold">Yellow</span> is a section that
-            reads as AI-style.
+            <span className="rounded-sm bg-tint px-1 font-semibold">Yellow</span> sounds like AI.
           </p>
           <HighlightedText
             paragraphs={paragraphs}

@@ -17,19 +17,22 @@ function Notice({ children }: { readonly children: string }): ReactElement {
 export function App({ enginePromise }: { readonly enginePromise: Promise<Engine> }): ReactElement {
   const [text, setText] = useState<string>();
 
+  function goHome(): void {
+    setText(undefined);
+  }
+
   return (
     <>
       <header className="flex min-h-19 flex-wrap items-center justify-between gap-3 border-b-3 border-ink px-4 py-3 sm:px-8 lg:px-14">
-        <p className="font-display text-2xl uppercase sm:text-3xl">Heard It Before</p>
-        {text !== undefined && (
-          <Button
-            onClick={() => {
-              setText(undefined);
-            }}
-          >
-            Paste another
-          </Button>
-        )}
+        <button
+          type="button"
+          aria-label="Slop Hunter, back to start"
+          onClick={goHome}
+          className="min-h-11 cursor-pointer font-display text-2xl uppercase sm:text-3xl"
+        >
+          Slop Hunter
+        </button>
+        {text !== undefined && <Button onClick={goHome}>Paste another</Button>}
       </header>
       {text === undefined ? (
         <PasteScreen onSubmit={setText} />

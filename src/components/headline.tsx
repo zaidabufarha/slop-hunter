@@ -4,16 +4,11 @@ import { MIN_WORDS } from "../engine/text";
 import type { Verdict } from "../engine/verdict";
 import { cn } from "../lib/cn";
 
-const ROUGH_OPENINGS = {
-  all: "Reads as",
-  part: "Partly reads as",
-  none: "Doesn’t read as",
+const ROUGH_HEADLINES = {
+  all: "Sounds like AI",
+  part: "Partly sounds like AI",
+  none: "Doesn’t sound like AI",
 } as const;
-
-/** Kept on one line, as browsers would otherwise break after the hyphen. */
-function AiStyle(): ReactElement {
-  return <span className="whitespace-nowrap">AI-style</span>;
-}
 
 function PercentHeadline({ percent }: { readonly percent: number }): ReactElement {
   const isExact = percent === 0 || percent === 100;
@@ -21,7 +16,7 @@ function PercentHeadline({ percent }: { readonly percent: number }): ReactElemen
     <span className="flex flex-wrap items-center gap-x-8 gap-y-1">
       <span className="text-[clamp(7.5rem,17vw,15rem)] leading-[1.05]">{percent}%</span>{" "}
       <span className="min-w-0 flex-1 basis-64 text-[clamp(2rem,3.8vw,3.4rem)] leading-[1.12]">
-        {isExact ? "of this text reads as" : "or so of this text reads as"} <AiStyle />
+        {isExact ? "of this text sounds like AI" : "or so of this text sounds like AI"}
       </span>
     </span>
   );
@@ -33,14 +28,10 @@ function describe(verdict: Verdict): ReactNode {
       return <PercentHeadline percent={verdict.percent} />;
     }
     case "rough": {
-      return (
-        <>
-          {ROUGH_OPENINGS[verdict.extent]} <AiStyle />
-        </>
-      );
+      return ROUGH_HEADLINES[verdict.extent];
     }
     case "too-short": {
-      return "Too short to estimate";
+      return "Too short to tell";
     }
   }
 }
@@ -68,7 +59,7 @@ export function Headline({ verdict }: { readonly verdict: Verdict }): ReactEleme
       </h1>
       {verdict.kind === "too-short" && (
         <p className="mt-2 text-lg lg:text-xl">
-          An estimate needs at least {MIN_WORDS} words. We still checked for clichés.
+          We need at least {MIN_WORDS} words to take a guess. We still checked for clichés.
         </p>
       )}
     </div>
